@@ -4,6 +4,7 @@
 local terminal = "kitty"
 local file_manager = "nemo"
 local mod = "SUPER + "
+local menu = "ins launch --backend instantmenu"
 
 -- Monitor
 hl.monitor({
@@ -53,8 +54,8 @@ hl.config({
         disable_splash_rendering = true,
     },
     general = {
-        gaps_in = 5,
-        gaps_out = 10,
+        gaps_in = 10,
+        gaps_out = 15,
         border_size = 2,
         layout = "dwindle",
 
@@ -64,8 +65,8 @@ hl.config({
         },
             },
     decoration = {
-        rounding = 5,
-        active_opacity = 1.0,
+        rounding = 0,
+        active_opacity = 1,
         inactive_opacity = 1.0,
         blur = {
             enabled = true,
@@ -93,8 +94,9 @@ hl.on("hyprland.start", function()
     for _, command in ipairs({
         "gnome-keyring-daemon --start --components=secrets",
         "nm-applet --indicator",
-        "waybar",
+        "~/.config/hypr/scripts/toggle-waybar.sh",
         "swaync",
+        "aww-daemon",
         "waytrogen --restore",
         "google-chrome-stable --restore-last-session",
         "spotify",
@@ -111,7 +113,7 @@ hl.bind("F12", hl.dsp.exec_cmd("hyprlock"))
 
 hl.bind(mod .. "Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mod .. "E", hl.dsp.exec_cmd(file_manager))
-hl.bind(mod .. "space", hl.dsp.exec_cmd("rofi -show drun"))
+hl.bind(mod .. "space", hl.dsp.exec_cmd(menu))
 hl.bind(mod .. "C", hl.dsp.window.close())
 hl.bind(mod .. "F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mod .. "V", hl.dsp.window.float({ action = "toggle" }))
@@ -229,5 +231,9 @@ hl.window_rule({
 hl.window_rule({
     match = { class = "jetbrains-toolbox.*", float = true, title = "win[0-9]+" },
     no_focus = false,
+})
+hl.window_rule({
+    match = { class = "kitty" },
+    no_blur = true,
 })
 

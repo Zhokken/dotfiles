@@ -1,0 +1,23 @@
+es mean more saturation)
+const float VIB_VIBRANCE = 0.40; 
+
+onst vec3 VIB_CoefLuma = vec3(0.212656, 0.715158, 0.072186)void main() {
+    vec4 color = texture2D(tex, v_texcoord)
+    vec3 c = color.rgb;
+
+    float luma = dot(VIB_CoefLuma, c);
+    float max_color = max(c.r, max(c.g, c.b));
+    float min_color = min(c.r, min(c.g, c.b));
+    float color_saturation = max_color - min_color;
+
+    vec3 sign_vibrance = vec3(sign(VIB_VIBRANCE));
+    vec3 vibrance_coeff = vec3(VIB_VIBRA
+    // Color processing
+    vec3 color_sat_diff = vec3(max_color) - c;
+    vec3 color_sat_div = color_sat_diff / max(color_saturation, 0.001);
+    
+    vec3 t = vec3(mix(vec3(color_saturation), color_sat_div, sign_vibrance));
+    c = mix(c, vec3(luma), -vibrance_coeff * t);
+
+    gl_FragColor = vec4(c, color.a);
+}
